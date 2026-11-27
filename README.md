@@ -17,9 +17,9 @@ Everything drops silently into the void until your exact 3-port knock sequence h
    ```bash
    sudo nft -c -f zombie_guard.nft && sudo cp zombie_guard.nft /etc/nftables.conf && sudo systemctl enable --now nftables
    ```
-2. **Knock from your client machine** to open the gate for 30 seconds and connect:
+2. **Knock from your client machine** (replace `YOUR_USER` and `YOUR_SERVER_IP`) to open the gate for 30 seconds and connect:
    ```bash
-   for p in 12121 23232 34343; do nc -z -w1 <SERVER_IP> \$p; done && ssh user@<SERVER_IP>
+   for p in 12121 23232 34343; do nc -z -w1 YOUR_SERVER_IP \$p; done && ssh YOUR_USER@YOUR_SERVER_IP
    ```
 ---
 ## Disclaimer
