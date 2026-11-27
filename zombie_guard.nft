@@ -1,0 +1,101 @@
+#!/usr/sbin/nft -f
+# Required Notice: Copyright (c) 2026 "orca7" (Wesley Compton). All rights reserved.
+# Licensed under PolyForm Noncommercial 1.0.0 (https://polyformproject.org)
+# Original author: https://github.com/dev-orca7
+
+flush ruleset
+
+# ==============================================================================
+# *** ZOMBIE_GUARD — Zero-Daemon, Kernel-Level Stealth Port Knocking ***
+# ==============================================================================
+
+# DISCLAIMER: This firewall ruleset enforces a strict default-drop policy at the
+# kernel level. If you blindly copy, paste, or misconfigure this code and lock
+# yourself out of your machine or break your network setup, that is 100 percent 
+# your fault and I will not accept responsibility for negligence on your part.
+
+# PLEASE READ CAREFULLY:
+
+# Always validate with `nft -c -f` and keep a local session open before applying.
+# Provided "AS IS", without warranty of any kind.
+
+# If different ports are to be specified, generate 3 unique random high ports
+# (between 10000 and 65000), replace the numbers in "define KNOCK_*   =" with the
+# new numbers, then reload nftables.
+
+# (TIP): You can run "shuf -i 10000-65000 -n 3" to generate the random port numbers.
+
+# You will find the knock values here, change them according to the output of shuf:
+define KNOCK_1      = 12121
+define KNOCK_2      = 23232
+define KNOCK_3      = 34343
+define GUARDED_PORT = 22
+
+table inet zombie_guard {
+    set knock_1 {
+        type ipv4_addr
+        size 65535
+        flags dynamic,timeout
+        timeout 10s
+    }
+
+    set knock_2 {
+        type ipv4_addr
+        size 65535
+        flags dynamic,timeout
+        timeout 10s
+    }
+
+    set undead_gate {
+        type ipv4_addr
+        size 65535
+        flags dynamic,timeout
+        timeout 30s
+    }
+
+    # Wipes knock progress immediately if an out-of-order port is touched
+    chain knock_reset {
+        delete @knock_1 { ip saddr }
+        delete @knock_2 { ip saddr }
+    }
+
+    chain knock_eval {
+        # Stage 3 -> Open the gate
+        ip saddr @knock_2 tcp dport $KNOCK_3 add @undead_gate { ip saddr } goto knock_reset
+
+        # Stage 2 -> Advance to stage 2
+        ip saddr @knock_1 tcp dport $KNOCK_2 delete @knock_1 { ip saddr } add @knock_2 { ip saddr } return
+
+        # Stage 1 -> Start sequence (resets any stale state first)
+        tcp dport $KNOCK_1 jump knock_reset
+        tcp dport $KNOCK_1 add @knock_1 { ip saddr } return
+
+        # Any other TCP SYN packet from an active knocker resets their progress
+        ip saddr @knock_2 goto knock_reset
+        ip saddr @knock_1 goto knock_reset
+    }
+
+    chain input {
+        type filter hook input priority filter; policy drop;
+
+        # Allow loopback and active sessions
+        iif "lo" accept
+        ct state established,related accept
+
+        # Allow guarded service ONLY for IPs inside undead_gate
+        ip saddr @undead_gate tcp dport $GUARDED_PORT ct state new accept
+
+        # Evaluate new TCP connection attempts against the knock sequence
+        ct state new tcp flags syn jump knock_eval
+
+        # Everything else drops silently into the void
+    }
+
+    chain forward {
+        type filter hook forward priority filter; policy drop;
+    }
+
+    chain output {
+        type filter hook output priority filter; policy accept;
+    }
+}
