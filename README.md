@@ -15,8 +15,7 @@ Everything drops silently into the void until your exact 3-port knock sequence h
 ## Quick Start
 
 1. **Edit your knock ports** inside `zombie_guard.nft` (`KNOCK_1`, `KNOCK_2`, `KNOCK_3`).
-2. After you have edited the values, save, validate, and deploy on your server.
-Example:
+2. After you have edited the values, save, validate, and deploy on your server. Example:
    ```bash
    sudo nft -c -f zombie_guard.nft && sudo cp zombie_guard.nft /etc/nftables.conf && sudo systemctl enable nftables && sudo systemctl restart nftables
 
