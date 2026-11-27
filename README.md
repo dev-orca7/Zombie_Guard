@@ -1,6 +1,6 @@
 # ZOMBIE_GUARD
 
-# Copyright (c) 2026 "orca7" (Wesley Compton). All rights reserved.
+# REQUIRED NOTICE: Copyright (c) 2026 "orca7" (Wesley Compton). All rights reserved.
 # Licensed under PolyForm Noncommercial 1.0.0.
 # Original author: https://github.com/dev-orca7/Zombie_Guard
 
@@ -24,7 +24,8 @@ Everything drops silently into the void until your exact 3-port knock sequence h
 
 * **Zombie_guard needed to be a tool WITHOUT a daemon that makes the system a ghost (undead) that could run at the kernel level (buried).
 * **Zombie_Guard started as a way for me to have port dropping enabled for secure ssh usage while still having access to the socket and daemon. 
-* **This was, and will always to be, a personal project that serves no primary purpose but to make my life easier, and hopefully in the process of publishing it to GitHub, it brings peace of mind to those who are just as paranoid as me.
+* **This was, and will always to be, a personal project that serves no primary purpose but to make my life easier, and hopefully in the process 
+* **of publishing it to GitHub, it brings peace of mind to those who are just as paranoid as me.
 ---
 
 ## Features
