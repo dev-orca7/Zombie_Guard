@@ -11,7 +11,17 @@ No background knocking daemons (`knockd`), no third-party VPN overlays, and zero
 Everything drops silently into the void until your exact 3-port knock sequence hits from your IP.
 
 ---
+## Quick Start
 
+1. **Edit your knock ports** inside `zombie_guard.nft` (`KNOCK_1`, `KNOCK_2`, `KNOCK_3`), then validate and deploy on your server:
+   ```bash
+   sudo nft -c -f zombie_guard.nft && sudo cp zombie_guard.nft /etc/nftables.conf && sudo systemctl enable --now nftables
+   ```
+2. **Knock from your client machine** to open the gate for 30 seconds and connect:
+   ```bash
+   for p in 12121 23232 34343; do nc -z -w1 <SERVER_IP> \$p; done && ssh user@<SERVER_IP>
+   ```
+---
 ## Disclaimer
 
 **Provided "AS IS" with zero warranty of any kind.** This ruleset enforces a strict default-drop policy directly inside the Linux kernel. 
