@@ -15,8 +15,9 @@ Everything drops silently into the void until your exact 3-port knock sequence h
 ## Disclaimer
 
 **Provided "AS IS" with zero warranty of any kind.** This ruleset enforces a strict default-drop policy directly inside the Linux kernel. 
-**If you blindly copy, paste, or misconfigure these files and lock yourself out of your machine or break your network setup, that is entirely on you. 
-**Always validate syntax with `nft -c -f` and keep a local terminal session open before applying.
+**If** you blindly copy, paste, or misconfigure these files and lock yourself out of your machine or break your network setup, that is entirely on you.
+**NOTE:** the default knock values will be set to 12121, 23232, and 34343 for the sake of universal application, please change these according to your desired values.
+**Always** validate syntax with `nft -c -f` and keep a local terminal session open before applying.
 
 ---
 
